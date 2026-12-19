@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#88cef0" />
+  <meta name="description" content="RollCall is an offline Android class attendance app for teachers, tutors, and class representatives. Manage classes, import rosters locally, mark Present or Absent one student at a time, and export attendance reports without internet." />
+  <title>ROLLCALL — Offline Class Attendance for Android</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/rollcall-icon.svg" />
+  <!-- Optional pixel display font with instant crisp monospace fallback if offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- SLIM TOP NAVIGATION BAR -->
+  <header class="site-header" id="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="RollCall Home">
+        <span class="brand-icon-frame">
+          <img src="./assets/rollcall-icon.svg" width="28" height="28" alt="" class="pixel-img" />
+        </span>
+        <span class="brand-name pixel-font">ROLLCALL</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-expanded="false"
+        aria-controls="nav-links"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+        <a href="#who">Who</a>
+        <a href="#flow">How It Works</a>
+        <a href="#screens">Screens</a>
+        <a href="#privacy">Privacy</a>
+      </nav>
+
+      <div class="nav-right">
+        <a class="btn btn-orange btn-nav pixel-font" href="#download">DOWNLOAD</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section class="hero" id="top" aria-label="RollCall introduction">
+      <div class="hero-sky">
+        <!-- Decorative pixel clouds & sun -->
+        <div class="pixel-sun" aria-hidden="true"></div>
+        <div class="pixel-cloud cloud-a" aria-hidden="true"></div>
+        <div class="pixel-cloud cloud-b" aria-hidden="true"></div>
+        <div class="pixel-cloud cloud-c" aria-hidden="true"></div>
+
+        <div class="hero-content">
+          <h1 class="hero-wordmark-wrap">
+            <img
+              src="./assets/hero-wordmark.svg"
+              alt="ROLLCALL"
+              class="hero-wordmark pixel-img"
+              width="620"
+              height="110"
+            />
+            <span class="sr-only">ROLLCALL — Offline Class Attendance</span>
+          </h1>
+          <p class="hero-tagline pixel-font">OFFLINE CLASS ATTENDANCE</p>
+
+          <!-- Framed cream dialog box matching screenshot 1 -->
+          <div class="hero-dialog pixel-box">
+            <p>
+              An Android attendance app for teachers, tutors, and class representatives.
+              Paper roll sheets take time and scatter records—RollCall opens straight into
+              attendance with no login, keeps rosters and history organized on your phone,
+              and works completely without internet.
+            </p>
+          </div>
+
+          <div class="hero-actions">
+            <a
+              class="btn btn-orange btn-lg pixel-font js-download-trigger"
+              href="./downloads/rollcall-debug.apk"
+              download="rollcall-debug.apk"
+              data-download-slot="hero"
+            >
+              <span class="btn-label">Download RollCall for Android</span>
+            </a>
+            <a class="btn btn-cream btn-lg pixel-font" href="#features">
+              See Features
+            </a>
+          </div>
+          <p class="hero-meta">
+            Version <strong class="js-app-version">1.0</strong> &bull;
+            Android 5.1 or newer &bull;
+            <span class="js-apk-status-inline">21.34 MB direct APK</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Dithered sky-to-cream transition band matching screenshot 1 -->
+      <div class="dither-band" aria-hidden="true"></div>
+
+      <!-- Full-width interactive pixel classroom & schoolyard landscape -->
+      <div class="hero-scene-wrap">
+        <canvas
+          id="classroom-canvas"
+          class="classroom-canvas"
+          width="960"
+          height="240"
+          aria-label="Pixel-art school and college campus with a clock tower, waving flag, classroom wings, campus bench with backpacks, chalkboard, teacher holding a clipboard, and floating checkmarks to tick attendance."
+        ></canvas>
+        <button
+          type="button"
+          class="scene-hint-btn"
+          id="jump-hint-btn"
+          aria-label="Jump character to collect checkmarks"
+        >
+          Click checkmarks or press Space to tick roll
+        </button>
+      </div>
+
+      <div class="hero-bottom-bar pixel-font">
+        <span>OFFLINE-FIRST &bull; ZERO INTERNET PERMISSION &bull; LOCAL RECORDS</span>
+        <a href="#about">SKIP TO ABOUT &#9660;</a>
+      </div>
+    </section>
+
+    <!-- "MEET ROLLCALL" PROFILE-CARD SECTION (TEMPLATE: SCREENSHOTS 2 & 4) -->
+    <section class="section section-cream pixel-notch-top" id="about">
+      <div class="container">
+        <div class="meet-grid">
+          <!-- Left: Sky-blue framed profile card for the APP (no fictional person) -->
+          <aside class="profile-card pixel-box" aria-label="RollCall app profile card">
+            <div class="profile-art-frame">
+              <img
+                src="./assets/meet-clipboard.svg"
+                alt="Pixel-art RollCall clipboard with green checkmarks, a red mark, and a yellow pencil"
+                class="profile-art pixel-img"
+                width="256"
+                height="256"
+              />
+            </div>
+
+            <div class="profile-info">
+              <p class="profile-title pixel-font">ROLLCALL</p>
+              <dl class="profile-meta">
+                <div>
+                  <dt>APP</dt>
+                  <dd>Offline Class Attendance</dd>
+                </div>
+                <div>
+                  <dt>PACKAGE</dt>
+                  <dd><code>com.rollcall.attendance</code></dd>
+                </div>
+                <div>
+                  <dt>VERSION</dt>
+                  <dd><span class="js-app-version">1.0</span> (Android 5.1 or newer)</dd>
+                </div>
+                <div>
+                  <dt>STATUS</dt>
+                  <dd class="js-profile-status">Direct Android APK ready</dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+
+          <!-- Right: App explanation + honest segmented pixel capability bars -->
+          <div class="meet-copy">
+            <h2 class="section-heading pixel-font">MEET ROLLCALL</h2>
+
+            <p class="lead-copy">
+              Taking roll call on loose paper eats into class time and makes past records
+              hard to find when you need an absentee list or a student&rsquo;s attendance count.
+              RollCall replaces that clipboard with a calm, phone-ready workflow built for
+              quick one-by-one marking.
+            </p>
+
+            <p class="body-copy">
+              <strong>What &ldquo;offline&rdquo; means here:</strong> RollCall requests
+              <strong>no <code>INTERNET</code> permission</strong>, has no login screen,
+              and uses no cloud database or analytics. Your classes, rosters, and confirmed
+              sessions live on your phone in local IndexedDB storage
+              (<code>rollcall-attendance-db</code>), and roster tools (spreadsheet, Word,
+              PDF text, and English printed-text OCR) run right inside the app from bundled
+              files. You can manually save or restore a <code>.json</code> backup anytime.
+            </p>
+
+            <!-- Segmented pixel bars echoing screenshot 2, strictly showing verified specs -->
+            <div class="stat-bars" aria-label="Verified RollCall specifications">
+              <div class="stat-row">
+                <div class="stat-header pixel-font">
+                  <span>LOCAL ROSTER IMPORTS</span>
+                  <span>5 WAYS</span>
+                </div>
+                <div class="pixel-meter" data-fill="20" data-total="20" data-color="orange" role="img" aria-label="5 of 5 import methods: CSV/Excel, DOCX/TXT, PDF/OCR, Paste, Manual typing"></div>
+                <p class="stat-caption">CSV/Excel &bull; Word (.docx)/TXT &bull; PDF &amp; printed-text OCR &bull; Paste &bull; Manual</p>
+              </div>
+
+              <div class="stat-row">
+                <div class="stat-header pixel-font">
+                  <span>SESSION EXPORT FORMATS</span>
+                  <span>5 TYPES</span>
+                </div>
+                <div class="pixel-meter" data-fill="20" data-total="20" data-color="green" role="img" aria-label="5 export formats: PDF, Word DOCX, Excel XLSX, CSV, Plain text"></div>
+                <p class="stat-caption">Printable A4 PDF &bull; Word (.docx) &bull; Excel (.xlsx) &bull; CSV &bull; Plain text (.txt)</p>
+              </div>
+
+              <div class="stat-row">
+                <div class="stat-header pixel-font">
+                  <span>ATTENDANCE STATUSES</span>
+                  <span>2 MARKS</span>
+                </div>
+                <div class="pixel-meter" data-fill="8" data-total="20" data-color="sky" role="img" aria-label="2 attendance statuses supported: Present and Absent"></div>
+                <p class="stat-caption">Simple &amp; fast: <strong>Present</strong> and <strong>Absent</strong> only (no unmarked silent assumptions)</p>
+              </div>
+
+              <div class="stat-row">
+                <div class="stat-header pixel-font">
+                  <span>RUNTIME PERMISSIONS</span>
+                  <span>0</span>
+                </div>
+                <div class="pixel-meter" data-fill="0" data-total="20" data-color="lavender" role="img" aria-label="0 runtime permissions requested"></div>
+                <p class="stat-caption">No camera, contacts, location, microphone, or internet permission requested</p>
+              </div>
+
+              <div class="stat-row">
+                <div class="stat-header pixel-font">
+                  <span>ACCOUNTS &amp; CLOUD SYNC</span>
+                  <span>NONE</span>
+                </div>
+                <div class="pixel-meter" data-fill="0" data-total="20" data-color="red" role="img" aria-label="No accounts or cloud sync"></div>
+                <p class="stat-caption">No sign-up or automatic cloud sync; manual <code>.json</code> backup &amp; restore included</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIXEL WAVE TRANSITION: CREAM -> DEEP PURPLE -->
+    <div class="wave-divider wave-cream-to-purple" aria-hidden="true"></div>
+
+    <!-- VERIFIED FEATURE CARD GRID (TEMPLATE: SCREENSHOT 3) -->
+    <section class="section section-purple" id="features">
+      <div class="container">
+        <div class="section-header-center">
+          <h2 class="section-heading section-heading-light pixel-font">FEATURES</h2>
+          <p class="section-sub-light">
+            Every card below comes directly from RollCall&rsquo;s Android source code&mdash;nothing invented, no hidden subscriptions.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <!-- Card 01: Green -->
+          <article class="game-card card-green">
+            <div class="game-card-top">
+              <div class="pip-dots" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="card-num pixel-font">01</span>
+            </div>
+            <div class="game-card-screen">
+              <img src="./assets/feat-classes.svg" alt="Pixel-art chalkboard and colorful class folders" class="card-art pixel-img" />
+              <div class="card-inner-bar">
+                <h3 class="card-title pixel-font">Class Manager</h3>
+                <span class="card-tag">ORGANIZE</span>
+              </div>
+            </div>
+            <div class="card-bottom-dashes" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p class="game-card-desc">
+              Create blank classes or build from a roster. Search, rename, add descriptions,
+              <strong>archive</strong> old classes without losing history, or delete with a backup-first prompt.
+            </p>
+          </article>
+
+          <!-- Card 02: Lavender -->
+          <article class="game-card card-lavender">
+            <div class="game-card-top">
+              <div class="pip-dots" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="card-num pixel-font">02</span>
+            </div>
+            <div class="game-card-screen">
+              <img src="./assets/feat-roster.svg" alt="Pixel-art CSV, DOCX, and PDF files importing into a phone student roster" class="card-art pixel-img" />
+              <div class="card-inner-bar">
+                <h3 class="card-title pixel-font">Roster &amp; Import</h3>
+                <span class="card-tag">5 WAYS</span>
+              </div>
+            </div>
+            <div class="card-bottom-dashes" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p class="game-card-desc">
+              Import CSV/Excel (<code>.csv</code>, <code>.tsv</code>, <code>.xlsx</code>, <code>.xls</code>, <code>.ods</code>),
+              Word (<code>.docx</code>), TXT, PDF &amp; scanned printed-text PDFs (local OCR), paste lists, or type row-by-row.
+              Edit, sort, reorder, check duplicates, or bulk remove students.
+            </p>
+          </article>
+
+          <!-- Card 03: Sky Blue -->
+          <article class="game-card card-sky">
+            <div class="game-card-top">
+              <div class="pip-dots" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="card-num pixel-font">03</span>
+            </div>
+            <div class="game-card-screen">
+              <img src="./assets/feat-rollcall.svg" alt="Pixel-art single student card with large green Present and red Absent buttons" class="card-art pixel-img" />
+              <div class="card-inner-bar">
+                <h3 class="card-title pixel-font">One-by-One Call</h3>
+                <span class="card-tag">FAST</span>
+              </div>
+            </div>
+            <div class="card-bottom-dashes" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p class="game-card-desc">
+              Focused screen showing one student at a time with large <strong>Present</strong>
+              and <strong>Absent</strong> buttons, numbered jump-dots, progress bar, optional
+              subject/date/time/notes (even past dates), and a guard against unmarked students.
+            </p>
+          </article>
+
+          <!-- Card 04: Orange -->
+          <article class="game-card card-orange">
+            <div class="game-card-top">
+              <div class="pip-dots" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="card-num pixel-font">04</span>
+            </div>
+            <div class="game-card-screen">
+              <img src="./assets/feat-history.svg" alt="Pixel-art attendance bar chart and calendar snapshot" class="card-art pixel-img" />
+              <div class="card-inner-bar">
+                <h3 class="card-title pixel-font">History &amp; Stats</h3>
+                <span class="card-tag">SNAPSHOTS</span>
+              </div>
+            </div>
+            <div class="card-bottom-dashes" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p class="game-card-desc">
+              Confirmed sessions save a <strong>frozen roster snapshot</strong> so later edits
+              never rewrite old records. Filter History by class, date, or search, and check each
+              class&rsquo;s Summary tab for date-ranged Present, Absent, and percentage tables.
+            </p>
+          </article>
+
+          <!-- Card 05: Coral Red -->
+          <article class="game-card card-red">
+            <div class="game-card-top">
+              <div class="pip-dots" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="card-num pixel-font">05</span>
+            </div>
+            <div class="game-card-screen">
+              <img src="./assets/feat-export.svg" alt="Pixel-art stack of TXT, CSV, XLSX, DOCX, and PDF export files" class="card-art pixel-img" />
+              <div class="card-inner-bar">
+                <h3 class="card-title pixel-font">Export &amp; Share</h3>
+                <span class="card-tag">LOCAL</span>
+              </div>
+            </div>
+            <div class="card-bottom-dashes" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p class="game-card-desc">
+              Generate printable A4 <strong>PDF</strong> absentee reports, <strong>Word (.docx)</strong>,
+              <strong>Excel (.xlsx)</strong>, <strong>CSV</strong> (plus quick CSV &amp; roster CSV),
+              or <strong>Plain text (.txt)</strong> locally&mdash;then hand off via Android&rsquo;s Share/Save sheet.
+            </p>
+          </article>
+
+          <!-- Card 06: Warm Cream -->
+          <article class="game-card card-cream">
+            <div class="game-card-top">
+              <div class="pip-dots" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="card-num pixel-font">06</span>
+            </div>
+            <div class="game-card-screen">
+              <img src="./assets/feat-offline.svg" alt="Pixel-art green shield padlock and orange JSON backup disk" class="card-art pixel-img" />
+              <div class="card-inner-bar">
+                <h3 class="card-title pixel-font">Offline &amp; Backup</h3>
+                <span class="card-tag">JSON</span>
+              </div>
+            </div>
+            <div class="card-bottom-dashes" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p class="game-card-desc">
+              Runs locally with no internet required and stores everything in IndexedDB.
+              Export a single <code>.json</code> backup anytime and restore later with
+              <strong>Merge</strong> or <strong>Replace</strong> mode. Includes Light, Dark,
+              System, High-Contrast, Large Text &amp; Reduced Motion settings.
+            </p>
+          </article>
+        </div>
+
+        <!-- Honest scope callouts verified directly from README & source -->
+        <div class="verified-strip pixel-box-light">
+          <div class="strip-item">
+            <span class="strip-badge pixel-font">KEYBOARD</span>
+            <span>Hardware keyboard shortcuts while marking: <kbd>&larr;</kbd> Prev, <kbd>&rarr;</kbd> Next, <kbd>P</kbd> Present, <kbd>A</kbd> Absent.</span>
+          </div>
+          <div class="strip-item">
+            <span class="strip-badge pixel-font">SESSION LOCK</span>
+            <span>Only one unfinished roll call can stay active at a time&mdash;continue or discard before starting another class.</span>
+          </div>
+          <div class="strip-item">
+            <span class="strip-badge pixel-font">OCR SCOPE</span>
+            <span>Local OCR targets <strong>printed English text</strong> only. Handwritten names are not claimed as reliable; always review before saving.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIXEL WAVE TRANSITION: DEEP PURPLE -> CREAM -->
+    <div class="wave-divider wave-purple-to-cream" aria-hidden="true"></div>
+
+    <!-- WHO IT'S FOR -->
+    <section class="section section-cream" id="who">
+      <div class="container">
+        <div class="section-header-center">
+          <h2 class="section-heading pixel-font">WHO IT&rsquo;S FOR</h2>
+          <p class="section-sub-dark">
+            Built for everyday roll calls&mdash;especially rooms where mobile signal is spotty or paper registers get messy.
+          </p>
+        </div>
+
+        <div class="who-grid">
+          <article class="who-card pixel-box">
+            <div class="who-badge bg-green pixel-font">01</div>
+            <h3 class="who-title pixel-font">Classroom Teachers</h3>
+            <p>
+              Keep multiple sections or subjects organized on one phone, take attendance
+              without shuffling paper sheets, and export an absentee PDF, Word, or Excel
+              file after class.
+            </p>
+            <p class="who-when"><strong>Useful when:</strong> Daily periods, labs, or basement rooms with weak signal.</p>
+          </article>
+
+          <article class="who-card pixel-box">
+            <div class="who-badge bg-orange pixel-font">02</div>
+            <h3 class="who-title pixel-font">Tutors &amp; Small Groups</h3>
+            <p>
+              Set up a group roster in seconds by pasting names from chat or typing them
+              manually. Track who showed up by date, add short session notes, and check
+              per-student percentages whenever needed.
+            </p>
+            <p class="who-when"><strong>Useful when:</strong> Coaching batches, study circles, or evening tutoring.</p>
+          </article>
+
+          <article class="who-card pixel-box">
+            <div class="who-badge bg-lavender pixel-font">03</div>
+            <h3 class="who-title pixel-font">Class Representatives</h3>
+            <p>
+              RollCall&rsquo;s own project guide specifically highlights class reps: import
+              the official class list from a spreadsheet, DOCX, or scanned printed PDF,
+              confirm roll call offline, and share the absentee list right from Android&rsquo;s share sheet.
+            </p>
+            <p class="who-when"><strong>Useful when:</strong> Quick lectures or substitute sessions with zero login friction.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS (MATCHING ACTUAL APP SCREENS & FLOW) -->
+    <section class="section section-sky" id="flow">
+      <div class="container">
+        <div class="section-header-center">
+          <h2 class="section-heading pixel-font">HOW IT WORKS</h2>
+          <p class="section-sub-dark">
+            RollCall&rsquo;s actual 5-step flow from opening the app to keeping or sharing your record.
+          </p>
+        </div>
+
+        <ol class="flow-list">
+          <li class="flow-step pixel-box">
+            <span class="flow-num bg-green pixel-font">1</span>
+            <div>
+              <h3 class="flow-title pixel-font">Create or Import a Class</h3>
+              <p>
+                Tap <strong>New class</strong> or <strong>Import roster</strong> to load students
+                from CSV/Excel, Word (<code>.docx</code>), TXT, PDF/printed-text OCR, paste, or manual typing.
+                Review flagged rows and duplicates before saving.
+              </p>
+            </div>
+          </li>
+
+          <li class="flow-step pixel-box">
+            <span class="flow-num bg-sky pixel-font">2</span>
+            <div>
+              <h3 class="flow-title pixel-font">Pick Class &amp; Session Details</h3>
+              <p>
+                Press <strong>Take attendance</strong>, confirm the class, and optionally fill in
+                the subject, date, time (backdating is supported), and notes before marking starts.
+              </p>
+            </div>
+          </li>
+
+          <li class="flow-step pixel-box">
+            <span class="flow-num bg-orange pixel-font">3</span>
+            <div>
+              <h3 class="flow-title pixel-font">Mark One Student at a Time</h3>
+              <p>
+                Tap large <strong>Present</strong> or <strong>Absent</strong> buttons. RollCall
+                advances automatically, saves drafts locally, and gives numbered jump-dots to jump
+                back or fix a mistake.
+              </p>
+            </div>
+          </li>
+
+          <li class="flow-step pixel-box">
+            <span class="flow-num bg-lavender pixel-font">4</span>
+            <div>
+              <h3 class="flow-title pixel-font">Review &amp; Confirm Snapshot</h3>
+              <p>
+                Unmarked students are flagged—never silently marked absent. Search the absentee
+                list, make any last fix, then press <strong>Confirm attendance</strong> to lock
+                a permanent snapshot into History.
+              </p>
+            </div>
+          </li>
+
+          <li class="flow-step pixel-box">
+            <span class="flow-num bg-red pixel-font">5</span>
+            <div>
+              <h3 class="flow-title pixel-font">Export or Save Backups</h3>
+              <p>
+                Choose <strong>No export</strong> or export right away as PDF, Word (<code>.docx</code>),
+                Excel (<code>.xlsx</code>), CSV, or TXT through Android&rsquo;s Share/Save sheet.
+                Periodically save a <code>.json</code> backup from Settings.
+              </p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SCREEN PREVIEWS (ILLUSTRATED — NO FAKE PHONE SCREENSHOTS) -->
+    <section class="section section-cream" id="screens">
+      <div class="container">
+        <div class="section-header-center">
+          <h2 class="section-heading pixel-font">APP SCREENS</h2>
+          <p class="section-sub-dark">
+            <span class="inline-notice pixel-font">ILLUSTRATED PREVIEWS</span>
+            Real Android phone screenshots were not included in the supplied project yet, so these
+            cards faithfully illustrate RollCall&rsquo;s 6 actual screens using its warm terracotta-and-cream theme.
+          </p>
+        </div>
+
+        <div class="screens-grid" id="screens-grid">
+          <!-- Populated cleanly from app.js ROLLCALL_CONFIG so swapping real PNGs is effortless -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PRIVACY, PERMISSIONS & INSTALL HELP -->
+    <section class="section section-sky-soft" id="privacy">
+      <div class="container">
+        <div class="section-header-center">
+          <h2 class="section-heading pixel-font">PRIVACY &amp; INSTALL</h2>
+          <p class="section-sub-dark">
+            Plain-language breakdown of RollCall&rsquo;s actual Android manifest, local storage behavior, and APK installation steps.
+          </p>
+        </div>
+
+        <div class="privacy-layout">
+          <!-- Permissions Card -->
+          <div class="pixel-box panel-cream">
+            <h3 class="panel-heading pixel-font">PERMISSIONS CHECK</h3>
+            <p class="panel-intro">
+              Verified directly from <code>AndroidManifest.xml</code> and Android&rsquo;s merged manifest report
+              in the supplied RollCall project.
+            </p>
+
+            <div class="table-scroll">
+              <table class="perm-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Item</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Plain-Language Meaning</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>INTERNET</code></td>
+                    <td><span class="tag tag-green">Not requested</span></td>
+                    <td>The app cannot connect to remote servers or send attendance data over the network.</td>
+                  </tr>
+                  <tr>
+                    <td><code>CAMERA</code>, <code>CONTACTS</code>, <code>LOCATION</code>, <code>MICROPHONE</code></td>
+                    <td><span class="tag tag-green">Not requested</span></td>
+                    <td>Never asked for and not used anywhere in RollCall.</td>
+                  </tr>
+                  <tr>
+                    <td>Broad storage (<code>READ/WRITE_EXTERNAL_STORAGE</code>)</td>
+                    <td><span class="tag tag-green">Not requested</span></td>
+                    <td>Importing files uses Android&rsquo;s built-in file picker (Storage Access Framework).</td>
+                  </tr>
+                  <tr>
+                    <td><code>DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION</code></td>
+                    <td><span class="tag tag-sky">Internal only</span></td>
+                    <td>Added automatically by AndroidX Core to keep internal app broadcasts private from other apps. Signature-level; never shows a permission popup.</td>
+                  </tr>
+                  <tr>
+                    <td><code>FileProvider</code> (<code>exported=&quot;false&quot;</code>)</td>
+                    <td><span class="tag tag-orange">Share helper</span></td>
+                    <td>Temporary, permission-scoped access so PDF/DOCX/XLSX/CSV/TXT/JSON files written to app-private cache can open in Android&rsquo;s Share/Save sheet. Note: <code>file_paths.xml</code> uses Capacitor&rsquo;s default <code>cache-path</code> and <code>external-path</code> entries, while app code writes only to <code>Directory.Cache</code>.</td>
+                  </tr>
+                  <tr>
+                    <td><code>android:allowBackup=&quot;true&quot;</code></td>
+                    <td><span class="tag tag-lavender">Disclosed</span></td>
+                    <td>Standard Android manifest flag is enabled. Depending on your phone&rsquo;s own backup settings, Android itself may include app data in OS device backups.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="privacy-notes">
+              <p><strong>No accounts, ads, or analytics:</strong> RollCall has no sign-in, no cloud database, and no remote font/OCR requests.</p>
+              <p><strong>Local storage &amp; deletion:</strong> Data lives in IndexedDB on your device. Uninstalling the app or clearing app data permanently erases it—save a <code>.json</code> backup regularly.</p>
+              <p><strong>Separate browser &amp; app storage:</strong> If you also use RollCall as a web/PWA app, its browser storage does not sync with the Android app; move data via <strong>Settings &rarr; Backup &amp; restore</strong>.</p>
+              <p><strong>Temporary PDF processing:</strong> Imported PDFs are processed locally in memory for text/OCR extraction and are never retained inside the database.</p>
+            </div>
+          </div>
+
+          <!-- Install Steps Card -->
+          <div class="pixel-box panel-cream">
+            <h3 class="panel-heading pixel-font">HOW TO INSTALL THE APK</h3>
+            <p class="panel-intro">
+              RollCall is distributed directly as an Android APK&mdash;it is <strong>not on Google Play</strong>.
+              Follow these steps to install the attached APK on your phone:
+            </p>
+
+            <ol class="install-steps">
+              <li>
+                <span class="step-pill pixel-font">STEP 1</span>
+                <strong>Download the APK</strong>
+                <p>Tap <em>Download RollCall for Android</em> in the section below using your phone&rsquo;s browser.</p>
+              </li>
+              <li>
+                <span class="step-pill pixel-font">STEP 2</span>
+                <strong>Open the downloaded file</strong>
+                <p>Tap the download notification or find the <code>.apk</code> file inside your phone&rsquo;s <strong>Files / Downloads</strong> app.</p>
+              </li>
+              <li>
+                <span class="step-pill pixel-font">STEP 3</span>
+                <strong>Allow unknown app installs (one time)</strong>
+                <p>If Android asks, tap <em>Settings</em> &rarr; enable <strong>Allow from this source</strong> for your browser or Files app, then go back.</p>
+              </li>
+              <li>
+                <span class="step-pill pixel-font">STEP 4</span>
+                <strong>Install &amp; open RollCall</strong>
+                <p>Tap <strong>Install</strong>, then open RollCall. No account setup or internet connection is needed to start creating classes.</p>
+              </li>
+            </ol>
+
+            <div class="verify-box">
+              <p class="verify-title pixel-font">OPTIONAL: VERIFY SHA-256</p>
+              <p>
+                Verify the downloaded file matches the SHA-256 checksum posted below using Windows PowerShell:
+              </p>
+              <pre><code>Get-FileHash .\rollcall-debug.apk -Algorithm SHA256</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PIXEL WAVE TRANSITION: SKY -> DEEP PURPLE -->
+    <div class="wave-divider wave-sky-to-purple" aria-hidden="true"></div>
+
+    <!-- FINAL DOWNLOAD SECTION -->
+    <section class="section section-purple download-section" id="download">
+      <div class="container">
+        <div class="download-card pixel-box-light">
+          <div class="download-card-left">
+            <img
+              src="./assets/rollcall-icon.svg"
+              alt="RollCall app icon"
+              width="72"
+              height="72"
+              class="download-icon pixel-img"
+            />
+            <div>
+              <h2 class="section-heading pixel-font download-heading">GET ROLLCALL</h2>
+              <p class="download-subtitle">
+                Direct Android APK download &bull; Not on Google Play &bull; Free of logins and cloud tracking
+              </p>
+            </div>
+          </div>
+
+          <div class="download-cta-row">
+            <a
+              class="btn btn-orange btn-xl pixel-font js-download-trigger"
+              id="main-download-btn"
+              href="./downloads/rollcall-debug.apk"
+              download="rollcall-debug.apk"
+              data-download-slot="main"
+            >
+              <span class="btn-label">Download RollCall for Android</span>
+            </a>
+          </div>
+
+          <dl class="release-specs">
+            <div class="spec-tile">
+              <dt class="pixel-font">VERSION</dt>
+              <dd class="js-app-version">1.0</dd>
+            </div>
+            <div class="spec-tile">
+              <dt class="pixel-font">PACKAGE</dt>
+              <dd><code>com.rollcall.attendance</code></dd>
+            </div>
+            <div class="spec-tile">
+              <dt class="pixel-font">ANDROID</dt>
+              <dd>Android 5.1 or newer</dd>
+            </div>
+            <div class="spec-tile">
+              <dt class="pixel-font">FILE SIZE</dt>
+              <dd class="js-apk-size">21.34 MB</dd>
+            </div>
+            <div class="spec-tile spec-wide">
+              <dt class="pixel-font">SHA-256 CHECKSUM</dt>
+              <dd class="sha-row">
+                <code class="js-apk-sha">5FF231992786A9CA1977B0BAA026E1108EA2D2F5641B2001A15C1564DBF0CD88</code>
+                <button
+                  type="button"
+                  class="btn btn-sm btn-cream pixel-font js-copy-sha"
+                >
+                  COPY
+                </button>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/rollcall-icon.svg" alt="" width="32" height="32" class="pixel-img" />
+        <div>
+          <p class="footer-name pixel-font">ROLLCALL</p>
+          <p class="footer-meta">Version <span class="js-app-version">1.0</span> &bull; Offline Class Attendance for Android</p>
+        </div>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#who">Who It&rsquo;s For</a>
+        <a href="#flow">How It Works</a>
+        <a href="#privacy">Privacy &amp; Install</a>
+        <a href="#download">Download</a>
+      </nav>
+
+      <p class="footer-note">
+        Privacy: RollCall requests no internet, camera, contacts, location, microphone, or broad storage permissions.
+        Records stay locally in IndexedDB unless you export files or enable Android system backups (<code>allowBackup=&quot;true&quot;</code>).
+        This website includes no tracking scripts or cookies.
+      </p>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX MODAL FOR APP SCREEN PREVIEWS -->
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightbox-title"
+    hidden
+  >
+    <div class="lightbox-panel pixel-box">
+      <div class="lightbox-header">
+        <h3 id="lightbox-title" class="pixel-font">Screen Preview</h3>
+        <button type="button" class="btn btn-orange btn-sm pixel-font" id="lightbox-close" aria-label="Close preview">
+          CLOSE [ESC]
+        </button>
+      </div>
+      <div class="lightbox-body" id="lightbox-body"></div>
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

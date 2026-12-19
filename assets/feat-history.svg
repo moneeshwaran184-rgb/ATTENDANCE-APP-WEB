@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 40" shape-rendering="crispEdges" role="img" aria-label="Attendance history and summary bar chart illustration">
+  <!-- Warm sunset cream sky -->
+  <rect width="64" height="40" fill="#fdecc8"/>
+  <rect x="0" y="31" width="64" height="9" fill="#ef9328" opacity="0.22"/>
+  <!-- Chart frame -->
+  <rect x="6" y="5" width="32" height="29" fill="#1a132b"/>
+  <rect x="8" y="7" width="28" height="25" fill="#fdf6e3"/>
+  <!-- Axis -->
+  <rect x="11" y="28" width="22" height="2" fill="#261c3d"/>
+  <!-- Bars -->
+  <rect x="12" y="16" width="4" height="12" fill="#59b36b"/>
+  <rect x="18" y="12" width="4" height="16" fill="#3da35d"/>
+  <rect x="24" y="20" width="4" height="8" fill="#ef9328"/>
+  <rect x="30" y="10" width="4" height="18" fill="#5ab2e6"/>
+  <!-- Mini calendar card on right (frozen snapshot) -->
+  <rect x="41" y="7" width="18" height="21" fill="#1a132b"/>
+  <rect x="42" y="8" width="16" height="19" fill="#fdf6e3"/>
+  <rect x="42" y="8" width="16" height="5" fill="#d94f3d"/>
+  <!-- Calendar rings -->
+  <rect x="45" y="6" width="2" height="3" fill="#ffd24c"/>
+  <rect x="53" y="6" width="2" height="3" fill="#ffd24c"/>
+  <!-- Calendar day dots -->
+  <rect x="44" y="15" width="2" height="2" fill="#59b36b"/>
+  <rect x="48" y="15" width="2" height="2" fill="#59b36b"/>
+  <rect x="52" y="15" width="2" height="2" fill="#d94f3d"/>
+  <rect x="44" y="19" width="2" height="2" fill="#59b36b"/>
+  <rect x="48" y="19" width="2" height="2" fill="#a594e8"/>
+  <rect x="52" y="19" width="2" height="2" fill="#59b36b"/>
+  <rect x="44" y="23" width="2" height="2" fill="#59b36b"/>
+  <rect x="48" y="23" width="2" height="2" fill="#59b36b"/>
+  <!-- Tiny padlock badge (frozen) -->
+  <rect x="47" y="29" width="12" height="7" fill="#1a132b"/>
+  <rect x="48" y="30" width="10" height="5" fill="#ffd24c"/>
+  <rect x="50" y="32" width="6" height="1" fill="#1a132b"/>
+</svg>

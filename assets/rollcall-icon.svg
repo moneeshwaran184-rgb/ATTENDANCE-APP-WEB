@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" shape-rendering="crispEdges" role="img" aria-label="RollCall pixel clipboard icon">
+  <!-- Sky bg -->
+  <rect width="24" height="24" fill="#88cef0"/>
+  <!-- Outer shadow -->
+  <rect x="6" y="5" width="13" height="17" fill="#1a132b"/>
+  <!-- Board frame -->
+  <rect x="5" y="4" width="13" height="17" fill="#1a132b"/>
+  <rect x="6" y="5" width="11" height="15" fill="#d97b43"/>
+  <!-- Paper -->
+  <rect x="7" y="6" width="9" height="13" fill="#fdf6e3"/>
+  <!-- Metal clip -->
+  <rect x="8" y="2" width="7" height="5" fill="#1a132b"/>
+  <rect x="9" y="3" width="5" height="3" fill="#ffd24c"/>
+  <rect x="10" y="2" width="3" height="1" fill="#ffd24c"/>
+  <rect x="9" y="3" width="1" height="1" fill="#fff8d6"/>
+  <!-- Row 1: Present check -->
+  <rect x="8" y="8" width="2" height="2" fill="#3da35d"/>
+  <rect x="11" y="9" width="4" height="1" fill="#5e4d6e"/>
+  <!-- Row 2: Present check -->
+  <rect x="8" y="11" width="2" height="2" fill="#3da35d"/>
+  <rect x="11" y="12" width="3" height="1" fill="#5e4d6e"/>
+  <!-- Row 3: Absent / highlight -->
+  <rect x="8" y="14" width="2" height="2" fill="#d94f3d"/>
+  <rect x="11" y="15" width="4" height="1" fill="#ef9328"/>
+  <!-- Tiny pencil accent -->
+  <rect x="17" y="13" width="3" height="7" fill="#1a132b"/>
+  <rect x="18" y="14" width="1" height="4" fill="#ffd24c"/>
+  <rect x="18" y="18" width="1" height="1" fill="#fdf6e3"/>
+  <rect x="18" y="13" width="1" height="1" fill="#ef7a7a"/>
+</svg>

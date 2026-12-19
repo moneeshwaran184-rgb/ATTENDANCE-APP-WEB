@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 62 11" shape-rendering="crispEdges" role="img" aria-label="ROLLCALL">
+  <defs>
+    <!-- Each letter is 6x9 on a 7-unit pitch (R, O, L, L, C, A, L, L = 8 letters => 8*7 - 1 = 55 wide; centered in 62) -->
+    <g id="word">
+      <!-- R (x=4) -->
+      <rect x="4" y="1" width="5" height="1"/><rect x="4" y="2" width="1" height="7"/><rect x="9" y="2" width="1" height="2"/><rect x="4" y="4" width="5" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="8" y="6" width="1" height="1"/><rect x="9" y="7" width="1" height="2"/>
+      <!-- O (x=11) -->
+      <rect x="12" y="1" width="4" height="1"/><rect x="11" y="2" width="1" height="6"/><rect x="16" y="2" width="1" height="6"/><rect x="12" y="8" width="4" height="1"/>
+      <!-- L (x=18) -->
+      <rect x="18" y="1" width="1" height="8"/><rect x="18" y="8" width="6" height="1"/>
+      <!-- L (x=25) -->
+      <rect x="25" y="1" width="1" height="8"/><rect x="25" y="8" width="6" height="1"/>
+      <!-- C (x=32) -->
+      <rect x="33" y="1" width="4" height="1"/><rect x="37" y="2" width="1" height="1"/><rect x="32" y="2" width="1" height="6"/><rect x="37" y="7" width="1" height="1"/><rect x="33" y="8" width="4" height="1"/>
+      <!-- A (x=39) -->
+      <rect x="40" y="1" width="4" height="1"/><rect x="39" y="2" width="1" height="7"/><rect x="44" y="2" width="1" height="7"/><rect x="39" y="5" width="6" height="1"/>
+      <!-- L (x=46) -->
+      <rect x="46" y="1" width="1" height="8"/><rect x="46" y="8" width="6" height="1"/>
+      <!-- L (x=53) -->
+      <rect x="53" y="1" width="1" height="8"/><rect x="53" y="8" width="6" height="1"/>
+    </g>
+    <g id="word-bold">
+      <!-- Thicker 2-px style chunky strokes matching screenshot 1 -->
+      <!-- R -->
+      <rect x="3" y="1" width="5" height="2"/><rect x="3" y="1" width="2" height="8"/><rect x="7" y="2" width="2" height="2"/><rect x="3" y="4" width="5" height="2"/><rect x="6" y="6" width="2" height="1"/><rect x="7" y="7" width="2" height="2"/>
+      <!-- O -->
+      <rect x="11" y="1" width="4" height="2"/><rect x="10" y="2" width="2" height="6"/><rect x="14" y="2" width="2" height="6"/><rect x="11" y="7" width="4" height="2"/>
+      <!-- L -->
+      <rect x="17" y="1" width="2" height="8"/><rect x="17" y="7" width="6" height="2"/>
+      <!-- L -->
+      <rect x="24" y="1" width="2" height="8"/><rect x="24" y="7" width="6" height="2"/>
+      <!-- C -->
+      <rect x="32" y="1" width="5" height="2"/><rect x="31" y="2" width="2" height="6"/><rect x="32" y="7" width="5" height="2"/><rect x="35" y="2" width="2" height="1"/><rect x="35" y="7" width="2" height="1"/>
+      <!-- A -->
+      <rect x="39" y="1" width="4" height="2"/><rect x="38" y="2" width="2" height="7"/><rect x="42" y="2" width="2" height="7"/><rect x="38" y="5" width="6" height="2"/>
+      <!-- L -->
+      <rect x="45" y="1" width="2" height="8"/><rect x="45" y="7" width="6" height="2"/>
+      <!-- L -->
+      <rect x="52" y="1" width="2" height="8"/><rect x="52" y="7" width="6" height="2"/>
+    </g>
+  </defs>
+  <!-- Hard dark pixel drop shadow (+1, +1) -->
+  <use href="#word-bold" x="1" y="1" fill="#1a132b"/>
+  <!-- Crisp warm cream pixel fill -->
+  <use href="#word-bold" x="0" y="0" fill="#fdf6e3"/>
+</svg>
