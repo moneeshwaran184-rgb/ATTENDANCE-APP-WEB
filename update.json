@@ -1,8 +1,8 @@
 {
-  "enabled": false,
-  "versionCode": 1,
-  "versionName": "1.0",
-  "releaseNotes": "",
-  "downloadUrl": "",
-  "apkSha256": ""
+  "enabled": true,
+  "versionCode": 8,
+  "versionName": "8.0",
+  "releaseNotes": "Signed release build: removed PDF roster import, fixed Excel preview scrolling on mobile, added named subjects with separate histories, fixed Android Back navigation, and added optional non-blocking update check.",
+  "downloadUrl": "https://attendance-app-web-psi.vercel.app/downloads/rollcall-release.apk",
+  "apkSha256": "1171E9B2C22280D0C2C97AD4CD846C8ED3CD37C62C10D555234D554217E09DD5"
 }
