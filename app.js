@@ -14,7 +14,7 @@ const ROLLCALL_CONFIG = {
   apkUrl: './downloads/rollcall-debug.apk',
   apkFilename: 'rollcall-debug.apk',
   apkSize: '21.34 MB',
-  apkSha256: '5FF231992786A9CA1977B0BAA026E1108EA2D2F5641B2001A15C1564DBF0CD88',
+  apkSha256: 'A0F572AAC7CFB8FF8E1B87452D43B66C7C435D1689ADFC96012D3ACD5FA27361',
   screenshots: [
     {
       id: 'overview',
