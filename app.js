@@ -8,13 +8,13 @@
    2. Set realImage: './assets/screenshots/<name>.png' on the items below.
    ============================================================================ */
 const ROLLCALL_CONFIG = {
-  version: '3.0',
+  version: '4.0',
   packageId: 'com.rollcall.attendance',
   apkReady: true,
   apkUrl: './downloads/rollcall-debug.apk',
   apkFilename: 'rollcall-debug.apk',
   apkSize: '21.34 MB',
-  apkSha256: '6D2A318AA7213BA38ABBAF25D0F6F78190077229E0B2A822AF696B5503349292',
+  apkSha256: '439A147023D3B819E96DE2A51A8A8F106ED82AB98CAE4CF5778ED83EC3389657',
   screenshots: [
     {
       id: 'overview',
