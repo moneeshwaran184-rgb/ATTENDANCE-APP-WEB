@@ -1,8 +1,8 @@
 {
   "enabled": true,
-  "versionCode": 9,
-  "versionName": "9.0",
-  "releaseNotes": "Removed direct Take attendance shortcuts from class cards so tapping a class opens its Subjects screen, required selecting or creating a subject before starting attendance, and removed No subject (General) for new sessions while preserving existing history.",
+  "versionCode": 10,
+  "versionName": "10.0",
+  "releaseNotes": "Renamed Skip export to Cancel export in the Export attendance dialog. Canceling closes the dialog without creating a file while preserving the saved attendance session and all export formats.",
   "downloadUrl": "https://attendance-app-web-psi.vercel.app/downloads/rollcall-release.apk",
-  "apkSha256": "1D7973DE876846695C6E28DD360AD6124E30E592D96524ADDA26D227D3CB5B21"
+  "apkSha256": "F2FF3E3563976D2F70A2E2E0D0918225CA7F5B8BF2B6E10445B6E1B9334594F1"
 }
