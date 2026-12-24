@@ -1,8 +1,8 @@
 {
   "enabled": true,
-  "versionCode": 8,
-  "versionName": "8.0",
-  "releaseNotes": "Signed release build: removed PDF roster import, fixed Excel preview scrolling on mobile, added named subjects with separate histories, fixed Android Back navigation, and added optional non-blocking update check.",
+  "versionCode": 9,
+  "versionName": "9.0",
+  "releaseNotes": "Removed direct Take attendance shortcuts from class cards so tapping a class opens its Subjects screen, required selecting or creating a subject before starting attendance, and removed No subject (General) for new sessions while preserving existing history.",
   "downloadUrl": "https://attendance-app-web-psi.vercel.app/downloads/rollcall-release.apk",
-  "apkSha256": "1171E9B2C22280D0C2C97AD4CD846C8ED3CD37C62C10D555234D554217E09DD5"
+  "apkSha256": "1D7973DE876846695C6E28DD360AD6124E30E592D96524ADDA26D227D3CB5B21"
 }
